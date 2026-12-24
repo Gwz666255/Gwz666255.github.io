@@ -3,399 +3,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的作品集</title>
+<title>我的个人主页</title>
 <style>
   :root {
-    --bg: #0b1017;
-    --card: rgba(255, 255, 255, 0.05);
-    --card-solid: #151d29;
-    --border: rgba(148, 163, 184, 0.18);
-    --text: #e8eef5;
-    --muted: #9aa7b5;
-    --accent: #38bdf8;
-    --accent2: #2dd4bf;
-    --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --navy: #1f3a6e;
+    --navy-dark: #16294d;
+    --blue: #2563b8;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --shadow: 0 6px 20px rgba(15, 40, 80, 0.1);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body { height: 100%; }
 
   body {
     background: var(--bg);
     color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
       "Microsoft YaHei", sans-serif;
-    overflow: hidden;
+    line-height: 1.7;
   }
 
-  /* 动态光斑背景 */
-  .blob {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.35;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .blob.a {
-    width: 420px; height: 420px;
-    background: var(--accent);
-    top: -120px; left: -100px;
-    animation: float1 14s ease-in-out infinite;
-  }
-  .blob.b {
-    width: 380px; height: 380px;
-    background: var(--accent2);
-    bottom: -120px; right: -90px;
-    animation: float2 16s ease-in-out infinite;
-  }
-  @keyframes float1 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(60px, 40px); }
-  }
-  @keyframes float2 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-50px, -30px); }
-  }
+  a { text-decoration: none; color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  /* 顶部导航 */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 20;
+  /* 顶部横幅 */
+  .banner {
+    background: linear-gradient(120deg, var(--navy-dark), var(--navy) 60%, var(--blue));
+    color: #fff;
+  }
+  .banner-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 28px;
-    background: rgba(11, 16, 23, 0.6);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    gap: 20px;
+    padding: 30px 24px;
   }
-  .logo { font-weight: 700; font-size: 18px; letter-spacing: 1px; }
-  .logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 22px; }
-  .nav-links a {
-    color: var(--muted);
-    font-size: 15px;
-    cursor: pointer;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a.active { color: var(--accent); }
-
-  /* 视图容器 */
-  main { position: relative; z-index: 1; height: 100%; }
-
-  .view {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 96px 28px 90px;
-    max-width: 920px;
-    margin: 0 auto;
-    opacity: 0;
-    transform: translateX(48px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-    pointer-events: none;
-    overflow-y: auto;
-  }
-  .view.active {
-    opacity: 1;
-    transform: translateX(0);
-    pointer-events: auto;
-  }
-  .view.prev { transform: translateX(-48px); }
-
-  /* 文字 */
-  .eyebrow {
-    display: inline-block;
-    color: var(--accent);
-    font-size: 14px;
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-  }
-  h1 {
-    font-size: clamp(34px, 6vw, 52px);
-    line-height: 1.2;
-    margin-bottom: 18px;
-  }
-  h1 .grad {
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  h2 { font-size: 28px; margin-bottom: 22px; }
-  h2::after {
-    content: "";
-    display: block;
-    width: 42px; height: 3px;
-    background: var(--accent);
-    border-radius: 2px;
-    margin-top: 10px;
-  }
-  .lead { color: var(--muted); font-size: 18px; max-width: 560px; line-height: 1.8; }
-
-  /* 按钮 */
-  .actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    padding: 11px 22px;
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo-box {
+    width: 52px; height: 52px;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 700;
+  }
+  .brand h1 { font-size: 24px; letter-spacing: 1px; }
+  .brand p { font-size: 14px; opacity: 0.85; }
+  .top-link {
+    padding: 9px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .top-link:hover { background: rgba(255, 255, 255, 0.12); }
+
+  /* 导航菜单 */
+  .menu {
+    background: var(--navy);
+    box-shadow: var(--shadow);
+  }
+  .menu-inner {
+    display: flex;
+    overflow-x: auto;
+  }
+  .menu-inner a {
+    padding: 15px 26px;
+    color: #dbe6f5;
+    font-size: 16px;
     cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b1017;
-    font-weight: 700;
+  .menu-inner a:hover { color: #fff; }
+  .menu-inner a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom-color: #ffd166;
   }
+
+  /* 内容区 */
+  .main { padding: 32px 0 56px; min-height: 60vh; }
+
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-head {
+    border-left: 4px solid var(--blue);
+    padding-left: 14px;
+    margin-bottom: 24px;
+  }
+  .page-head h2 { font-size: 24px; color: var(--navy); }
+  .page-head p { color: var(--muted); font-size: 14px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card p { color: var(--muted); }
+
+  /* 首页概览 */
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .intro h2 { color: var(--navy); margin-bottom: 10px; }
+  .intro p { color: var(--muted); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .grid .card { cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+  .grid .card:hover { transform: translateY(-4px); border-color: var(--blue); }
+  .card h3 { font-size: 18px; margin-bottom: 10px; color: var(--navy); }
 
   /* 技能标签 */
   .tags { display: flex; flex-wrap: wrap; gap: 12px; }
   .tag {
     padding: 9px 16px;
+    background: #eef3fb;
     border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
+    border-radius: 8px;
     font-size: 14px;
   }
 
-  /* 卡片 */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+  /* 项目标签 */
+  .project-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-tags span {
+    font-size: 12px;
+    color: var(--blue);
+    background: #eef3fb;
+    padding: 4px 12px;
+    border-radius: 999px;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    backdrop-filter: blur(8px);
-    transition: transform 0.25s, border-color 0.25s;
-  }
-  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-  .card h3 { font-size: 18px; margin-bottom: 10px; }
-  .card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
-  .card .tags { margin-top: 14px; gap: 8px; }
-  .card .tag { font-size: 12px; color: var(--accent); background: rgba(56, 189, 248, 0.1); }
 
-  /* 联系 */
-  .contact-row {
-    display: flex; gap: 10px; align-items: center;
+  /* 列表 */
+  .list-row {
+    display: flex;
+    justify-content: space-between;
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
     color: var(--muted);
   }
-  .contact-row strong { color: var(--text); min-width: 70px; }
-  .contact-row a { color: var(--accent); }
+  .list-row:last-child { border-bottom: none; }
+  .list-row strong { color: var(--text); min-width: 80px; }
+  .list-row a { color: var(--blue); }
 
-  /* 底部切换条 */
-  .footer-bar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 18px 28px;
-    background: rgba(11, 16, 23, 0.6);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
+  /* 页脚 */
+  footer {
+    background: var(--navy-dark);
+    color: #b9c7dd;
+    text-align: center;
+    padding: 22px 24px;
+    font-size: 13px;
   }
-  .dots { display: flex; gap: 9px; }
-  .dot {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--border);
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .dot.active { background: var(--accent); transform: scale(1.25); }
-  .footer-bar button {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 16px;
-    border-radius: 9px;
-    cursor: pointer;
-  }
-  .footer-bar button:disabled { opacity: 0.35; cursor: not-allowed; }
 
   @media (max-width: 640px) {
-    nav { padding: 14px 18px; }
-    .nav-links { gap: 14px; }
-    .nav-links a { font-size: 13px; }
-    .view { padding: 80px 20px 90px; }
+    .banner-inner { flex-direction: column; align-items: flex-start; }
+    .brand h1 { font-size: 20px; }
+    .menu-inner a { padding: 13px 18px; font-size: 15px; }
   }
 </style>
 </head>
 <body>
 
-  <div class="blob a"></div>
-  <div class="blob b"></div>
+  <!-- 顶部横幅 -->
+  <header class="banner">
+    <div class="wrap banner-inner">
+      <div class="brand">
+        <div class="logo-box">G</div>
+        <div>
+          <h1>我的个人主页</h1>
+          <p>昆明理工大学 · 工程力学</p>
+        </div>
+      </div>
+      <a class="top-link" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
 
-  <nav>
-    <div class="logo">我的<span>作品集</span></div>
-    <div class="nav-links" id="navLinks">
+  <!-- 导航菜单 -->
+  <nav class="menu">
+    <div class="wrap menu-inner" id="menu">
       <a data-index="0" class="active">首页</a>
-      <a data-index="1">关于</a>
+      <a data-index="1">关于我</a>
       <a data-index="2">技能</a>
       <a data-index="3">项目</a>
       <a data-index="4">联系</a>
     </div>
   </nav>
 
-  <main>
+  <!-- 内容区 -->
+  <main class="main wrap">
+
     <!-- 首页 -->
-    <section class="view active">
-      <span class="eyebrow">昆明理工大学 · 工程力学</span>
-      <h1>你好，我是一名<br><span class="grad">工程力学专业学生</span></h1>
-      <p class="lead">
-        专注力学分析、结构与数值计算，正在学习编程、工程软件与前端开发，
-        喜欢把理论知识用到实际工程问题里。
-      </p>
-      <div class="actions">
-        <button class="btn primary" data-goto="3">查看项目</button>
-        <button class="btn" data-goto="1">了解我</button>
+    <section class="panel active">
+      <div class="intro">
+        <h2>欢迎来到我的主页</h2>
+        <p>
+          我是昆明理工大学工程力学专业本科在读学生，这里展示我的个人简介、技能、课程项目与联系方式。
+          页面内容持续更新中，欢迎从上方栏目了解更多。
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card" data-goto="1">
+          <h3>关于我</h3>
+          <p>学校、专业方向，以及我感兴趣的学习与发展方向。</p>
+        </div>
+        <div class="card" data-goto="2">
+          <h3>技能</h3>
+          <p>力学基础、编程语言、工程软件与前端基础等能力栈。</p>
+        </div>
+        <div class="card" data-goto="3">
+          <h3>项目</h3>
+          <p>课程编程练习、力学与实验记录、个人主页等作品。</p>
+        </div>
       </div>
     </section>
 
-    <!-- 关于 -->
-    <section class="view">
-      <h2>关于我</h2>
-      <p class="lead">
-        我目前就读于昆明理工大学建筑工程学院工程力学专业，本科在读。
-        课程方向覆盖理论力学、材料力学、结构力学、数学建模与数值计算。
-      </p>
-      <p class="lead" style="margin-top:14px;">
-        平时会做课程作业、实验数据整理和小型编程练习，也在逐步积累自己的项目作品；
-        对结构分析、工程仿真和数字化工具比较感兴趣。
-      </p>
+    <!-- 关于我 -->
+    <section class="panel">
+      <div class="page-head">
+        <h2>关于我</h2>
+        <p>About</p>
+      </div>
+      <div class="card">
+        <p>
+          我目前就读于昆明理工大学建筑工程学院工程力学专业，本科在读。
+          课程方向覆盖理论力学、材料力学、结构力学、数学建模与数值计算。
+        </p>
+        <br>
+        <p>
+          平时会做课程作业、实验数据整理和小型编程练习，也在逐步积累自己的项目作品；
+          对结构分析、工程仿真和数字化工具比较感兴趣。
+        </p>
+      </div>
     </section>
 
     <!-- 技能 -->
-    <section class="view">
-      <h2>技能</h2>
-      <div class="tags">
-        <div class="tag">理论 / 材料 / 结构力学</div>
-        <div class="tag">Python</div>
-        <div class="tag">C 语言</div>
-        <div class="tag">工程制图 / CAD</div>
-        <div class="tag">数据整理与计算</div>
-        <div class="tag">HTML / CSS 基础</div>
+    <section class="panel">
+      <div class="page-head">
+        <h2>技能</h2>
+        <p>Skills</p>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <div class="tag">理论 / 材料 / 结构力学</div>
+          <div class="tag">Python</div>
+          <div class="tag">C 语言</div>
+          <div class="tag">工程制图 / CAD</div>
+          <div class="tag">数据整理与计算</div>
+          <div class="tag">HTML / CSS 基础</div>
+        </div>
       </div>
     </section>
 
     <!-- 项目 -->
-    <section class="view">
-      <h2>项目</h2>
+    <section class="panel">
+      <div class="page-head">
+        <h2>项目</h2>
+        <p>Projects</p>
+      </div>
       <div class="grid">
         <div class="card">
           <h3>个人主页</h3>
-          <p>基于 GitHub Pages 部署的个人作品集，展示个人简介、技能与项目，持续更新中。</p>
-          <div class="tags">
-            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span>
+          <p>基于 GitHub Pages 部署的个人主页，展示个人简介、技能与项目，持续更新中。</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>GitHub Pages</span>
           </div>
         </div>
         <div class="card">
           <h3>课程编程练习</h3>
           <p>Python 与 C 语言课程实验，包括数据处理、条件判断、文件读写等基础练习。</p>
-          <div class="tags">
-            <span class="tag">Python</span><span class="tag">C</span>
+          <div class="project-tags">
+            <span>Python</span><span>C</span>
           </div>
         </div>
         <div class="card">
           <h3>力学与实验数据</h3>
           <p>整理大学物理实验与力学课程中的计算、表格与分析记录，巩固理论与实操。</p>
-          <div class="tags">
-            <span class="tag">力学</span><span class="tag">实验数据</span>
+          <div class="project-tags">
+            <span>力学</span><span>实验数据</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 联系 -->
-    <section class="view">
-      <h2>联系</h2>
-      <div class="contact-row">
-        <strong>GitHub</strong>
-        <a href="https://github.com/gwz666255" target="_blank" rel="noopener">github.com/gwz666255</a>
+    <section class="panel">
+      <div class="page-head">
+        <h2>联系</h2>
+        <p>Contact</p>
       </div>
-      <div class="contact-row">
-        <strong>邮箱</strong>
-        <a href="mailto:your-email@example.com">your-email@example.com（改成你自己的邮箱）</a>
+      <div class="card">
+        <div class="list-row">
+          <strong>GitHub</strong>
+          <a href="https://github.com/gwz666255" target="_blank" rel="noopener">github.com/gwz666255</a>
+        </div>
+        <div class="list-row">
+          <strong>邮箱</strong>
+          <a href="mailto:your-email@example.com">your-email@example.com（改成你自己的邮箱）</a>
+        </div>
       </div>
     </section>
+
   </main>
 
-  <div class="footer-bar">
-    <button id="prevBtn">上一页</button>
-    <div class="dots" id="dots"></div>
-    <button id="nextBtn">下一页</button>
-  </div>
+  <footer>
+    © 2026 我的个人主页 · 由 GitHub Pages 部署
+  </footer>
 
 <script>
-  const views = document.querySelectorAll('.view');
-  const navLinks = document.querySelectorAll('#navLinks a');
-  const dotsBox = document.getElementById('dots');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
+  const panels = document.querySelectorAll('.panel');
+  const menuLinks = document.querySelectorAll('#menu a');
   let current = 0;
-  const total = views.length;
-
-  views.forEach((_, i) => {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    d.addEventListener('click', () => go(i));
-    dotsBox.appendChild(d);
-  });
-  const dots = document.querySelectorAll('.dot');
+  const total = panels.length;
 
   function go(index) {
     index = Math.max(0, Math.min(total - 1, index));
-    views.forEach((v, i) => {
-      v.classList.remove('active', 'prev');
-      if (i < index) v.classList.add('prev');
-    });
-    views[index].classList.add('active');
-    navLinks.forEach((a, i) => a.classList.toggle('active', i === index));
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === total - 1;
+    panels.forEach((p, i) => p.classList.toggle('active', i === index));
+    menuLinks.forEach((a, i) => a.classList.toggle('active', i === index));
     current = index;
   }
 
-  navLinks.forEach(a => a.addEventListener('click', () => go(+a.dataset.index)));
-  document.querySelectorAll('[data-goto]').forEach(b =>
-    b.addEventListener('click', () => go(+b.dataset.goto))
+  menuLinks.forEach(a => a.addEventListener('click', () => go(+a.dataset.index)));
+  document.querySelectorAll('[data-goto]').forEach(c =>
+    c.addEventListener('click', () => go(+c.dataset.goto))
   );
-  prevBtn.addEventListener('click', () => go(current - 1));
-  nextBtn.addEventListener('click', () => go(current + 1));
 
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') go(current + 1);
     if (e.key === 'ArrowLeft') go(current - 1);
   });
-
-  let touchX = 0;
-  document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
-  document.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (dx < -50) go(current + 1);
-    if (dx > 50) go(current - 1);
-  });
-
-  go(0);
 </script>
 
 </body>
