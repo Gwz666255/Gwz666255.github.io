@@ -1,12 +1,223 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>我的主页</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的主页</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-soft: #161b22;
+      --card: #1c2129;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-dim: #9198a1;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* 导航 */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--text-dim); font-size: 15px; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* 首屏 */
+    header.hero { padding: 96px 0 72px; }
+    .hero .tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.2; margin-bottom: 16px; }
+    .hero p.lead { font-size: 18px; color: var(--text-dim); max-width: 560px; }
+    .hero .actions { margin-top: 28px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 10px 20px; border-radius: 8px;
+      font-size: 15px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; font-weight: 600; }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+
+    /* 通用区块 */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 26px; margin-bottom: 24px; }
+    section h2::after {
+      content: ""; display: block; width: 40px; height: 3px;
+      background: var(--accent); border-radius: 2px; margin-top: 8px;
+    }
+
+    /* 关于 */
+    .about p { color: var(--text-dim); max-width: 640px; }
+    .about p + p { margin-top: 12px; }
+
+    /* 技能 */
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card); font-size: 14px; color: var(--text);
+    }
+
+    /* 项目卡片 */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 22px; transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card h3 { font-size: 18px; margin-bottom: 10px; }
+    .card p { color: var(--text-dim); font-size: 14px; }
+    .card .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .card .tags span {
+      font-size: 12px; color: var(--accent); background: var(--accent-soft);
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* 联系 */
+    .contact-list { display: flex; flex-direction: column; gap: 14px; }
+    .contact-list a { color: var(--text); }
+    .contact-list .label { color: var(--text-dim); margin-right: 8px; }
+
+    footer {
+      padding: 32px 0; border-top: 1px solid var(--border);
+      color: var(--text-dim); font-size: 13px; text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 16px; }
+      header.hero { padding: 64px 0 48px; }
+    }
+  </style>
 </head>
 <body>
-<h1>你好！</h1>
-<p>欢迎来到我的网页</p>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">我的主页</div>
+      <div class="nav-links">
+        <a href="#about">关于</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目</a>
+        <a href="#contact">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="tag">昆明理工大学 · 工程力学</span>
+      <h1>你好，我是一名工程力学专业学生</h1>
+      <p class="lead">
+        专注力学分析、结构与数值计算，正在学习编程、工程软件与前端开发，
+        喜欢把理论知识用到实际工程问题里。
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#projects">查看项目</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container about">
+      <h2>关于我</h2>
+      <p>
+        我目前就读于昆明理工大学建筑工程学院工程力学专业，本科在读。
+        课程方向覆盖理论力学、材料力学、结构力学、数学建模与数值计算。
+      </p>
+      <p>
+        平时会做课程作业、实验数据整理和小型编程练习，也在逐步积累自己的
+        项目作品；对结构分析、工程仿真和数字化工具比较感兴趣。
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2>技能</h2>
+      <div class="skills">
+        <div class="skill">理论 / 材料 / 结构力学</div>
+        <div class="skill">Python</div>
+        <div class="skill">C 语言</div>
+        <div class="skill">工程制图 / CAD</div>
+        <div class="skill">数据整理与计算</div>
+        <div class="skill">HTML / CSS 基础</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>项目</h2>
+      <div class="projects">
+        <div class="card">
+          <h3>个人主页</h3>
+          <p>基于 GitHub Pages 部署的个人主页，展示个人简介、技能与项目，持续更新中。</p>
+          <div class="tags">
+            <span>HTML</span><span>CSS</span><span>GitHub Pages</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>课程编程练习</h3>
+          <p>Python 与 C 语言课程实验，包括数据处理、条件判断、文件读写等基础练习。</p>
+          <div class="tags">
+            <span>Python</span><span>C</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>力学与实验数据</h3>
+          <p>整理大学物理实验与力学课程中的计算、表格与分析记录，巩固理论与实操。</p>
+          <div class="tags">
+            <span>力学</span><span>实验数据</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>联系</h2>
+      <div class="contact-list">
+        <div>
+          <span class="label">GitHub</span>
+          <a href="https://github.com/gwz666255" target="_blank" rel="noopener">github.com/gwz666255</a>
+        </div>
+        <div>
+          <span class="label">邮箱</span>
+          <a href="mailto:your-email@example.com">your-email@example.com（改成你自己的邮箱）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 我的主页 · 由 GitHub Pages 部署</div>
+  </footer>
+
 </body>
 </html>
 
