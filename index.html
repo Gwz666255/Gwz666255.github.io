@@ -1,1132 +1,1000 @@
+FILE: index.html
+======================================================================
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GWZ 的个人主页</title>
-<style>
-  :root {
-    --brown: #3a2418;
-    --brown-dark: #241610;
-    --gold: #d8a85c;
-    --orange: #c96f3a;
-    --bg: #f6f1ea;
-    --card: rgba(255, 252, 247, 0.92);
-    --border: rgba(80, 50, 30, 0.16);
-    --text: #2e2118;
-    --muted: #6f5d4f;
-    --shadow: 0 10px 30px rgba(60, 35, 20, 0.18);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
-      "Microsoft YaHei", sans-serif;
-    color: var(--text);
-    line-height: 1.75;
-    min-height: 100vh;
-    position: relative;
-    background: var(--brown-dark);
-  }
-
-  /* 火烧云背景 */
-  .bg-layer {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-size: cover;
-    background-position: center;
-    animation: cloudFade 18s ease-in-out infinite;
-  }
-  .bg-layer.one {
-    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
-  }
-  .bg-layer.two {
-    background-image: url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=80");
-    animation-delay: 9s;
-  }
-  @keyframes cloudFade {
-    0%, 45% { opacity: 1; }
-    50%, 95% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
-  .bg-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      180deg,
-      rgba(36, 22, 16, 0.55),
-      rgba(36, 22, 16, 0.72)
-    );
-  }
-
-  a { text-decoration: none; color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  /* 顶部 */
-  header {
-    color: #fff;
-    padding: 34px 0 26px;
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.22);
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 24px;
-    color: var(--gold);
-  }
-  .brand h1 { font-size: 25px; letter-spacing: 1px; }
-  .brand p { font-size: 14px; opacity: 0.82; }
-  .github-btn {
-    padding: 10px 18px;
-    border: 1px solid rgba(255,255,255,0.45);
-    border-radius: 8px;
-    font-size: 14px;
-    white-space: nowrap;
-    transition: 0.2s;
-  }
-  .github-btn:hover {
-    background: rgba(255,255,255,0.12);
-  }
-
-  /* 导航 */
-  nav {
-    background: rgba(36, 22, 16, 0.72);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .menu {
-    display: flex;
-    overflow-x: auto;
-  }
-  .menu a {
-    padding: 16px 26px;
-    color: #e8dccb;
-    font-size: 16px;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .menu a:hover { color: #fff; }
-  .menu a.active {
-    color: #fff;
-    background: rgba(255,255,255,0.08);
-    border-bottom-color: var(--gold);
-  }
-
-  main {
-    padding: 36px 0 60px;
-    min-height: 65vh;
-  }
-
-  .panel {
-    display: none;
-    animation: show 0.4s ease;
-  }
-  .panel.active { display: block; }
-  @keyframes show {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Hero */
-  .hero {
-    color: #fff;
-    padding: 42px 36px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(120, 65, 35, 0.72), rgba(36,22,16,0.78));
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: var(--shadow);
-    margin-bottom: 26px;
-  }
-  .hero .tag {
-    display: inline-block;
-    color: var(--gold);
-    font-size: 14px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-  }
-  .hero h2 {
-    font-size: 38px;
-    margin-bottom: 14px;
-  }
-  .hero p {
-    max-width: 720px;
-    color: rgba(255,255,255,0.86);
-    margin-bottom: 22px;
-  }
-  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    padding: 11px 22px;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-    display: inline-block;
-  }
-  .btn.primary {
-    background: var(--gold);
-    color: var(--brown-dark);
-    font-weight: 600;
-  }
-  .btn.ghost {
-    border: 1px solid rgba(255,255,255,0.45);
-    color: #fff;
-  }
-
-  /* 统计 */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-    margin-bottom: 26px;
-  }
-  .stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .stat b {
-    display: block;
-    font-size: 28px;
-    color: var(--orange);
-  }
-  .stat span { font-size: 14px; color: var(--muted); }
-
-  .section-title {
-    color: #fff;
-    border-left: 4px solid var(--gold);
-    padding-left: 14px;
-    margin: 28px 0 16px;
-    font-size: 23px;
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: var(--shadow);
-  }
-  .card p { color: var(--muted); }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-  }
-  .click-card {
-    cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .click-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--orange);
-  }
-  .click-card h3 {
-    color: var(--brown);
-    margin-bottom: 8px;
-  }
-
-  /* 项目 */
-  .project-item {
-    padding: 18px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .project-item:last-child { border-bottom: none; }
-  .project-item h4 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
-  }
-  .status {
-    font-size: 12px;
-    color: var(--orange);
-    background: rgba(201,111,58,0.1);
-    padding: 3px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .meta {
-    display: block;
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .tag-item {
-    padding: 7px 14px;
-    background: rgba(201,111,58,0.08);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-  }
-
-  .timeline { padding-left: 20px; }
-  .timeline li {
-    margin-bottom: 16px;
-    list-style: none;
-    position: relative;
-  }
-  .timeline li::before {
-    content: "";
-    position: absolute;
-    left: -24px;
-    top: 8px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-  .timeline time {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .page-head {
-    color: #fff;
-    margin-bottom: 22px;
-  }
-  .page-head h2 { font-size: 28px; }
-  .page-head p { color: rgba(255,255,255,0.75); }
-
-  .list-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .list-row:last-child { border-bottom: none; }
-  .list-row a { color: var(--orange); }
-
-  footer {
-    text-align: center;
-    color: rgba(255,255,255,0.65);
-    padding: 26px;
-    font-size: 13px;
-    background: rgba(36,22,16,0.75);
-  }
-
-  @media (max-width: 640px) {
-    .header-inner { flex-direction: column; align-items: flex-start; }
-    .hero { padding: 30px 22px; }
-    .hero h2 { font-size: 29px; }
-    .menu a { padding: 13px 18px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GWZ 的个人主页 · 昆明理工大学</title>
+  <meta name="description" content="耿望泽（GWZ）的个人主页：昆明理工大学工程力学专业本科在读，展示四次 Python 课程实验与 turtle 五星红旗缩放代表作。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241610'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d8a85c' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23d8a85c'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body id="top">
+  <div class="bg-overlay"></div>
 
-<div class="bg-layer one"></div>
-<div class="bg-layer two"></div>
-<div class="bg-overlay"></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GWZ 的个人主页</h1>
+          <p>昆明理工大学 · 建筑工程学院 · 工程力学</p>
+        </div>
+      </div>
+      <a class="github-btn" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub 主页</a>
+    </div>
+  </header>
 
-<header>
-  <div class="wrap header-inner">
-    <div class="brand">
-      <div class="logo">G</div>
+  <nav aria-label="主导航">
+    <div class="wrap menu">
+      <a href="index.html" class="active" aria-current="page">首页</a>
+      <a href="about.html">个人介绍</a>
+      <a href="projects.html">项目作品</a>
+      <a href="contact.html">联系方式</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
       <div>
-        <h1>GWZ 的个人主页</h1>
-        <p>昆明理工大学 · 工程力学</p>
+        <span class="tag">HELLO · WELCOME</span>
+        <h2>你好，我是耿望泽（GWZ）</h2>
+        <span class="eyebrow">昆明理工大学 · 工程力学 · 2025 级</span>
+        <p>
+          昆明理工大学工程力学专业本科在读。喜欢把力学课程里的计算、Python 课堂上的练习，
+          变成能看见、能复现的结果：一张按步长缩放的五星红旗、一次成绩分级统计、一份词云图，
+          再到这个自己搭起来的个人网站。
+        </p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="projects.html">查看代表作</a>
+          <a class="btn ghost" href="about.html">了解我的经历</a>
+        </div>
       </div>
-    </div>
-    <a class="github-btn" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</header>
-
-<nav>
-  <div class="wrap menu" id="menu">
-    <a data-index="0" class="active">首页</a>
-    <a data-index="1">关于我</a>
-    <a data-index="2">技能</a>
-    <a data-index="3">项目</a>
-    <a data-index="4">联系</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <!-- 首页 -->
-  <section class="panel active">
-    <div class="hero">
-      <span class="tag">HELLO · WELCOME</span>
-      <h2>你好，我是 GWZ</h2>
-      <p>
-        工程力学本科在读，喜欢把课程、编程和自己的想法做成能看见的东西。
-        这里记录我的项目、学习过程和正在做的个人网站。
-      </p>
-      <div class="hero-buttons">
-        <span class="btn primary" data-goto="3">查看项目</span>
-        <span class="btn ghost" data-goto="4">联系我</span>
-      </div>
-    </div>
+      <figure class="photo-card">
+        <img src="assets/photo.jpg" alt="耿望泽本人生活照占位，发布前请替换为真实照片">
+        <figcaption>本人照片 · 发布前请替换为生活照</figcaption>
+      </figure>
+    </section>
 
     <div class="stats">
-      <div class="stat"><b>3+</b><span>正在积累的项目</span></div>
-      <div class="stat"><b>2</b><span>编程语言</span></div>
-      <div class="stat"><b>6+</b><span>核心课程</span></div>
-      <div class="stat"><b>1</b><span>持续更新的主页</span></div>
+      <div class="stat"><b>4</b><span>门 Python 课程实验</span></div>
+      <div class="stat"><b>2</b><span>组缩放参数对照</span></div>
+      <div class="stat"><b>4</b><span>个网站页面</span></div>
+      <div class="stat"><b>1</b><span>持续维护的主页</span></div>
     </div>
 
-    <h3 class="section-title">项目 / 订单介绍</h3>
-    <div class="card" style="margin-bottom:26px;">
-      <div class="project-item">
-        <h4>个人主页搭建 <span class="status">进行中</span></h4>
-        <p>基于 GitHub Pages 的个人网站，包含首页、关于、技能、项目等内容，持续调整视觉和交互。</p>
-        <span class="meta">更新：2026.12 · HTML / CSS / GitHub Pages</span>
+    <h3 class="section-title">代表作速览 <small>点开可看完整实验过程与参数对照</small></h3>
+    <div class="card featured">
+      <div>
+        <span class="status">课程实验 · 独立完成</span>
+        <h3>用 turtle 绘制五星红旗并比较缩放效果</h3>
+        <p>同一个程序，只把每格像素数 <code>u</code> 从 10 改为 20：旗面从 300×200 放大到 600×400，面积正好变为 4 倍。两组真实运行截图与手算数据都放在项目作品页。</p>
+        <div class="compare-box">
+          <div class="compare-row"><strong>u = 10</strong><div class="compare-track"><div class="compare-fill half"></div></div><span>60000 px²</span></div>
+          <div class="compare-row"><strong>u = 20</strong><div class="compare-track"><div class="compare-fill full"></div></div><span>240000 px²</span></div>
+        </div>
+        <a class="cta" href="projects.html#work">查看代表作与四次课程实验 →</a>
       </div>
-      <div class="project-item">
-        <h4>课程编程实验 <span class="status">持续更新</span></h4>
-        <p>Python 与 C 语言基础练习，包括数据处理、条件判断、文件读写等。</p>
-        <span class="meta">更新：学期内 · Python / C</span>
-      </div>
-      <div class="project-item">
-        <h4>力学与实验数据整理 <span class="status">积累中</span></h4>
-        <p>理论力学、材料力学课程计算，以及大学物理实验记录。</p>
-        <span class="meta">长期 · 力学 / 数据整理</span>
+      <figure>
+        <img src="assets/flag-u10.jpg" alt="u=10 时 turtle 绘制的五星红旗与控制台输出的缩略图">
+        <figcaption>图　u=10 时的实际运行画面</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="section-title">从一门课开始</h3>
+    <div class="card">
+      <p>
+        入学后我一边学理论力学、材料力学，一边在《Python 程序设计》课上从 <code>input()</code>、
+        <code>if/elif/else</code> 和 <code>for</code> 循环写起。四次实验分别覆盖了绘图与模块复用、
+        分支与循环、函数与代码复用、文件与词频统计，每一步都留了运行截图和手算核对记录。
+        这些真实的课堂作品，比泛泛的自我介绍更能说明我做过什么。
+      </p>
+      <div class="tags">
+        <span class="tag-item">工程力学</span>
+        <span class="tag-item">Python 程序设计</span>
+        <span class="tag-item">turtle 绘图</span>
+        <span class="tag-item">数据处理与可视化</span>
+        <span class="tag-item">HTML / CSS</span>
       </div>
     </div>
 
-    <h3 class="section-title">最新动态</h3>
-    <div class="card" style="margin-bottom:26px;">
+    <h3 class="section-title">网站动态</h3>
+    <div class="card">
       <ul class="timeline">
-        <li>
-          <time>2026.12.27</time>
-          开始把首页改成火烧云背景，增加分层内容。
-        </li>
-        <li>
-          <time>2026.12</time>
-          继续完善个人主页的视觉和点击切换。
-        </li>
-        <li>
-          <time>近期</time>
-          整理课程项目，准备放到项目页。
-        </li>
+        <li><time>2026.12.27</time>把首页改成火烧云暖色背景，开始按分层卡片组织内容。</li>
+        <li><time>2026.12.30</time>整理四次 Python 实验的代码、运行截图与手算核对记录。</li>
+        <li><time>2026.12.31</time>将单页切换改造成四个独立页面并抽出共享样式，统一导航与移动端排版。</li>
+        <li><time>2026.12.31 · 二次完善</time>给标题与卡片加上金色线框、菱形与角标装饰，压缩实验实拍图，并补齐四项实验的关键代码与参数对照。</li>
       </ul>
     </div>
 
     <h3 class="section-title">快捷入口</h3>
     <div class="grid">
-      <div class="card click-card" data-goto="1">
-        <h3>关于我</h3>
-        <p>学校、专业，以及我感兴趣的方向。</p>
-      </div>
-      <div class="card click-card" data-goto="2">
-        <h3>技能</h3>
-        <p>力学基础、编程、工程软件和前端基础。</p>
-      </div>
-      <div class="card click-card" data-goto="3">
-        <h3>项目</h3>
-        <p>看看我正在做和已经完成的东西。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 关于 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>关于我</h2>
-      <p>About</p>
-    </div>
-    <div class="card">
-      <p>
-        我目前在昆明理工大学建筑工程学院读工程力学，本科在读。
-        平时会接触理论力学、材料力学、数学计算和实验数据整理。
-      </p>
-      <br>
-      <p>
-        除了课程，我也在学前端和 Python，慢慢把自己的作业、想法和项目放到网上。
-        这个网站就是其中一个练习，不是套出来的模板。
-      </p>
-    </div>
-  </section>
-
-  <!-- 技能 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>技能</h2>
-      <p>Skills</p>
-    </div>
-    <div class="card">
-      <div class="tags">
-        <div class="tag-item">理论 / 材料 / 结构力学</div>
-        <div class="tag-item">Python</div>
-        <div class="tag-item">C 语言</div>
-        <div class="tag-item">工程制图 / CAD</div>
-        <div class="tag-item">数据整理与计算</div>
-        <div class="tag-item">HTML / CSS 基础</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 项目 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>项目</h2>
-      <p>Projects</p>
-    </div>
-    <div class="grid">
       <div class="card">
-        <h3>个人主页</h3>
-        <p>基于 GitHub Pages 部署，持续更新。</p>
-        <div class="tags">
-          <div class="tag-item">HTML</div>
-          <div class="tag-item">CSS</div>
-          <div class="tag-item">GitHub Pages</div>
-        </div>
+        <h3>个人介绍</h3>
+        <p>分阶段的真实学习经历、收获与下一步计划。</p>
+        <a class="meta" href="about.html" style="color:var(--orange)">进入个人介绍 →</a>
       </div>
       <div class="card">
-        <h3>课程编程练习</h3>
-        <p>Python 和 C 的基础实验。</p>
-        <div class="tags">
-          <div class="tag-item">Python</div>
-          <div class="tag-item">C</div>
-        </div>
+        <h3>项目作品</h3>
+        <p>代表作「五星红旗绘制与缩放」及四次课程实验展示。</p>
+        <a class="meta" href="projects.html" style="color:var(--orange)">进入项目作品 →</a>
       </div>
       <div class="card">
-        <h3>力学实验记录</h3>
-        <p>整理课程计算和实验数据。</p>
-        <div class="tags">
-          <div class="tag-item">力学</div>
-          <div class="tag-item">实验数据</div>
-        </div>
+        <h3>联系方式</h3>
+        <p>公开邮箱与 GitHub 主页，方便交流课程作品。</p>
+        <a class="meta" href="contact.html" style="color:var(--orange)">进入联系方式 →</a>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- 联系 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>联系</h2>
-      <p>Contact</p>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 耿望泽（GWZ） · 昆明理工大学工程力学 · 由 GitHub Pages 部署</span>
+      <a href="#top">返回顶部 ↑</a>
+      <span>最后更新：2026.12.31</span>
     </div>
-    <div class="card">
-      <div class="list-row">
-        <strong>GitHub</strong>
-        <a href="https://github.com/gwz666255" target="_blank" rel="noopener">github.com/gwz666255</a>
-      </div>
-      <div class="list-row">
-        <strong>邮箱</strong>
-        <a href="mailto:your-email@example.com">your-email@example.com</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  © 2026 GWZ · 由 GitHub Pages 部署
-</footer>
-
-<script>
-  const panels = document.querySelectorAll(".panel");
-  const menuLinks = document.querySelectorAll("#menu a");
-  let current = 0;
-
-  function go(index) {
-    index = Math.max(0, Math.min(panels.length - 1, index));
-    panels.forEach((p, i) => p.classList.toggle("active", i === index));
-    menuLinks.forEach((a, i) => a.classList.toggle("active", i === index));
-    current = index;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  menuLinks.forEach(a => {
-    a.addEventListener("click", () => go(+a.dataset.index));
-  });
-
-  document.querySelectorAll("[data-goto]").forEach(el => {
-    el.addEventListener("click", () => go(+el.dataset.goto));
-  });
-</script>
-
+  </footer>
 </body>
 </html>
+
+======================================================================
+FILE: about.html
+======================================================================
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GWZ 的个人主页</title>
-<style>
-  :root {
-    --brown: #3a2418;
-    --brown-dark: #241610;
-    --gold: #d8a85c;
-    --orange: #c96f3a;
-    --bg: #f6f1ea;
-    --card: rgba(255, 252, 247, 0.92);
-    --border: rgba(80, 50, 30, 0.16);
-    --text: #2e2118;
-    --muted: #6f5d4f;
-    --shadow: 0 10px 30px rgba(60, 35, 20, 0.18);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
-      "Microsoft YaHei", sans-serif;
-    color: var(--text);
-    line-height: 1.75;
-    min-height: 100vh;
-    position: relative;
-    background: var(--brown-dark);
-  }
-
-  /* 火烧云背景 */
-  .bg-layer {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-size: cover;
-    background-position: center;
-    animation: cloudFade 18s ease-in-out infinite;
-  }
-  .bg-layer.one {
-    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
-  }
-  .bg-layer.two {
-    background-image: url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=80");
-    animation-delay: 9s;
-  }
-  @keyframes cloudFade {
-    0%, 45% { opacity: 1; }
-    50%, 95% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
-  .bg-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      180deg,
-      rgba(36, 22, 16, 0.55),
-      rgba(36, 22, 16, 0.72)
-    );
-  }
-
-  a { text-decoration: none; color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  /* 顶部 */
-  header {
-    color: #fff;
-    padding: 34px 0 26px;
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.22);
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 24px;
-    color: var(--gold);
-  }
-  .brand h1 { font-size: 25px; letter-spacing: 1px; }
-  .brand p { font-size: 14px; opacity: 0.82; }
-  .github-btn {
-    padding: 10px 18px;
-    border: 1px solid rgba(255,255,255,0.45);
-    border-radius: 8px;
-    font-size: 14px;
-    white-space: nowrap;
-    transition: 0.2s;
-  }
-  .github-btn:hover {
-    background: rgba(255,255,255,0.12);
-  }
-
-  /* 导航 */
-  nav {
-    background: rgba(36, 22, 16, 0.72);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .menu {
-    display: flex;
-    overflow-x: auto;
-  }
-  .menu a {
-    padding: 16px 26px;
-    color: #e8dccb;
-    font-size: 16px;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .menu a:hover { color: #fff; }
-  .menu a.active {
-    color: #fff;
-    background: rgba(255,255,255,0.08);
-    border-bottom-color: var(--gold);
-  }
-
-  main {
-    padding: 36px 0 60px;
-    min-height: 65vh;
-  }
-
-  .panel {
-    display: none;
-    animation: show 0.4s ease;
-  }
-  .panel.active { display: block; }
-  @keyframes show {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Hero */
-  .hero {
-    color: #fff;
-    padding: 42px 36px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(120, 65, 35, 0.72), rgba(36,22,16,0.78));
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: var(--shadow);
-    margin-bottom: 26px;
-  }
-  .hero .tag {
-    display: inline-block;
-    color: var(--gold);
-    font-size: 14px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-  }
-  .hero h2 {
-    font-size: 38px;
-    margin-bottom: 14px;
-  }
-  .hero p {
-    max-width: 720px;
-    color: rgba(255,255,255,0.86);
-    margin-bottom: 22px;
-  }
-  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    padding: 11px 22px;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-    display: inline-block;
-  }
-  .btn.primary {
-    background: var(--gold);
-    color: var(--brown-dark);
-    font-weight: 600;
-  }
-  .btn.ghost {
-    border: 1px solid rgba(255,255,255,0.45);
-    color: #fff;
-  }
-
-  /* 统计 */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-    margin-bottom: 26px;
-  }
-  .stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .stat b {
-    display: block;
-    font-size: 28px;
-    color: var(--orange);
-  }
-  .stat span { font-size: 14px; color: var(--muted); }
-
-  .section-title {
-    color: #fff;
-    border-left: 4px solid var(--gold);
-    padding-left: 14px;
-    margin: 28px 0 16px;
-    font-size: 23px;
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: var(--shadow);
-  }
-  .card p { color: var(--muted); }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-  }
-  .click-card {
-    cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .click-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--orange);
-  }
-  .click-card h3 {
-    color: var(--brown);
-    margin-bottom: 8px;
-  }
-
-  /* 项目 */
-  .project-item {
-    padding: 18px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .project-item:last-child { border-bottom: none; }
-  .project-item h4 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
-  }
-  .status {
-    font-size: 12px;
-    color: var(--orange);
-    background: rgba(201,111,58,0.1);
-    padding: 3px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .meta {
-    display: block;
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .tag-item {
-    padding: 7px 14px;
-    background: rgba(201,111,58,0.08);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-  }
-
-  .timeline { padding-left: 20px; }
-  .timeline li {
-    margin-bottom: 16px;
-    list-style: none;
-    position: relative;
-  }
-  .timeline li::before {
-    content: "";
-    position: absolute;
-    left: -24px;
-    top: 8px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-  .timeline time {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .page-head {
-    color: #fff;
-    margin-bottom: 22px;
-  }
-  .page-head h2 { font-size: 28px; }
-  .page-head p { color: rgba(255,255,255,0.75); }
-
-  .list-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .list-row:last-child { border-bottom: none; }
-  .list-row a { color: var(--orange); }
-
-  footer {
-    text-align: center;
-    color: rgba(255,255,255,0.65);
-    padding: 26px;
-    font-size: 13px;
-    background: rgba(36,22,16,0.75);
-  }
-
-  @media (max-width: 640px) {
-    .header-inner { flex-direction: column; align-items: flex-start; }
-    .hero { padding: 30px 22px; }
-    .hero h2 { font-size: 29px; }
-    .menu a { padding: 13px 18px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人介绍 · GWZ 的个人主页</title>
+  <meta name="description" content="耿望泽的学习经历：从工程力学专业入门到 Python 程序设计四次实验，再到搭建公开个人网站的过程与下一步计划。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241610'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d8a85c' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23d8a85c'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body id="top">
+  <div class="bg-overlay"></div>
 
-<div class="bg-layer one"></div>
-<div class="bg-layer two"></div>
-<div class="bg-overlay"></div>
-
-<header>
-  <div class="wrap header-inner">
-    <div class="brand">
-      <div class="logo">G</div>
-      <div>
-        <h1>GWZ 的个人主页</h1>
-        <p>昆明理工大学 · 工程力学</p>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GWZ 的个人主页</h1>
+          <p>昆明理工大学 · 建筑工程学院 · 工程力学</p>
+        </div>
       </div>
+      <a class="github-btn" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub 主页</a>
     </div>
-    <a class="github-btn" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</header>
+  </header>
 
-<nav>
-  <div class="wrap menu" id="menu">
-    <a data-index="0" class="active">首页</a>
-    <a data-index="1">关于我</a>
-    <a data-index="2">技能</a>
-    <a data-index="3">项目</a>
-    <a data-index="4">联系</a>
-  </div>
-</nav>
+  <nav aria-label="主导航">
+    <div class="wrap menu">
+      <a href="index.html">首页</a>
+      <a href="about.html" class="active" aria-current="page">个人介绍</a>
+      <a href="projects.html">项目作品</a>
+      <a href="contact.html">联系方式</a>
+    </div>
+  </nav>
 
-<main class="wrap">
+  <main class="wrap">
+    <div class="page-head">
+      <h2>个人介绍与学习经历</h2>
+      <p>从专业入门到用代码记录学习过程</p>
+    </div>
 
-  <!-- 首页 -->
-  <section class="panel active">
-    <div class="hero">
-      <span class="tag">HELLO · WELCOME</span>
-      <h2>你好，我是 GWZ</h2>
+    <div class="card stage-card">
+      <h3><span class="stage-badge">阶段 01</span> 2025 年 9 月 · 入学与专业入门</h3>
       <p>
-        工程力学本科在读，喜欢把课程、编程和自己的想法做成能看见的东西。
-        这里记录我的项目、学习过程和正在做的个人网站。
+        我进入昆明理工大学建筑工程学院学习工程力学，班级工力 251。第一学期重点是高等数学、
+        大学物理与工程制图，第一次接触到「把一个受力或变形问题抽象成可计算的模型」这件事。
+        当时最直观的感受是：课本上的公式只有自己动手算过一遍、和图对上号，才算真的理解。
+        因此我养成了保留计算草稿与实验记录的习惯，这也成了后来写实验报告的基础。
       </p>
-      <div class="hero-buttons">
-        <span class="btn primary" data-goto="3">查看项目</span>
-        <span class="btn ghost" data-goto="4">联系我</span>
-      </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>3+</b><span>正在积累的项目</span></div>
-      <div class="stat"><b>2</b><span>编程语言</span></div>
-      <div class="stat"><b>6+</b><span>核心课程</span></div>
-      <div class="stat"><b>1</b><span>持续更新的主页</span></div>
+    <div class="card stage-card">
+      <h3><span class="stage-badge">阶段 02</span> 2026 年春季学期 · 力学课程与 Python 并行</h3>
+      <p>
+        这一阶段一边学习理论力学、材料力学，一边修读《Python 程序设计》（0402002）。
+        课程从变量与 <code>turtle</code> 绘图开始，逐步进入分支循环、函数复用、组合数据类型。
+        给我印象最深的是实验一：同样一段画五星红旗的程序，把每格像素数 <code>u</code>
+        从 10 改成 20，旗面宽高从 300×200 变成 600×400，面积正好变为四倍。
+        那次对照让我第一次体会到「参数改变结果」不是一句抽象的话，而是屏幕上能直接比较的图形。
+        之后我又用 <code>if/elif/else</code> 做成绩等级统计、用函数做文具满减结算、用词频统计生成词云，
+        每份报告都附手算核对与运行截图，慢慢把「写对」变成「说得清为什么对」。
+      </p>
     </div>
 
-    <h3 class="section-title">项目 / 订单介绍</h3>
-    <div class="card" style="margin-bottom:26px;">
-      <div class="project-item">
-        <h4>个人主页搭建 <span class="status">进行中</span></h4>
-        <p>基于 GitHub Pages 的个人网站，包含首页、关于、技能、项目等内容，持续调整视觉和交互。</p>
-        <span class="meta">更新：2026.12 · HTML / CSS / GitHub Pages</span>
-      </div>
-      <div class="project-item">
-        <h4>课程编程实验 <span class="status">持续更新</span></h4>
-        <p>Python 与 C 语言基础练习，包括数据处理、条件判断、文件读写等。</p>
-        <span class="meta">更新：学期内 · Python / C</span>
-      </div>
-      <div class="project-item">
-        <h4>力学与实验数据整理 <span class="status">积累中</span></h4>
-        <p>理论力学、材料力学课程计算，以及大学物理实验记录。</p>
-        <span class="meta">长期 · 力学 / 数据整理</span>
-      </div>
+    <div class="card stage-card">
+      <h3><span class="stage-badge">阶段 03</span> 2026 年 12 月 · 把课堂作品放到网上</h3>
+      <p>
+        期末我决定用 GitHub Pages 搭一个公开的个人网站，把四次实验中最有代表性的成果整理出来。
+        最初只做了一个单页，用按钮切换内容，并把火烧云照片当作背景；后来对照任务书发现，
+        四页独立、共享样式、移动端可读和免登录访问都是硬要求，于是把首页拆成了
+        <code>index.html</code>、<code>about.html</code>、<code>projects.html</code>、
+        <code>contact.html</code> 四个文件，并把内联样式抽成共同引用的
+        <code>assets/style.css</code>。这个过程让我理解了静态网站「相对路径 + 共享样式」的维护方式。
+      </p>
     </div>
 
-    <h3 class="section-title">最新动态</h3>
-    <div class="card" style="margin-bottom:26px;">
-      <ul class="timeline">
-        <li>
-          <time>2026.12.27</time>
-          开始把首页改成火烧云背景，增加分层内容。
-        </li>
-        <li>
-          <time>2026.12</time>
-          继续完善个人主页的视觉和点击切换。
-        </li>
-        <li>
-          <time>近期</time>
-          整理课程项目，准备放到项目页。
-        </li>
+    <div class="card next-plan">
+      <h3>收获与下一步计划</h3>
+      <ul>
+        <li><strong>收获：</strong>能独立用 Python 完成「输入—判断—循环—统计—输出」的小工具，并按实验规范写出可复核的报告。</li>
+        <li><strong>收获：</strong>学会用截图、对照表和文字解释结果，而不是只贴一段代码。</li>
+        <li><strong>下一步：</strong>继续把力学课程的计算与实验数据整理成可复现的小脚本，完善本站的项目记录，并练习用 Git 管理版本。</li>
       </ul>
-    </div>
-
-    <h3 class="section-title">快捷入口</h3>
-    <div class="grid">
-      <div class="card click-card" data-goto="1">
-        <h3>关于我</h3>
-        <p>学校、专业，以及我感兴趣的方向。</p>
-      </div>
-      <div class="card click-card" data-goto="2">
-        <h3>技能</h3>
-        <p>力学基础、编程、工程软件和前端基础。</p>
-      </div>
-      <div class="card click-card" data-goto="3">
-        <h3>项目</h3>
-        <p>看看我正在做和已经完成的东西。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 关于 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>关于我</h2>
-      <p>About</p>
-    </div>
-    <div class="card">
-      <p>
-        我目前在昆明理工大学建筑工程学院读工程力学，本科在读。
-        平时会接触理论力学、材料力学、数学计算和实验数据整理。
-      </p>
-      <br>
-      <p>
-        除了课程，我也在学前端和 Python，慢慢把自己的作业、想法和项目放到网上。
-        这个网站就是其中一个练习，不是套出来的模板。
-      </p>
-    </div>
-  </section>
-
-  <!-- 技能 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>技能</h2>
-      <p>Skills</p>
-    </div>
-    <div class="card">
       <div class="tags">
-        <div class="tag-item">理论 / 材料 / 结构力学</div>
-        <div class="tag-item">Python</div>
-        <div class="tag-item">C 语言</div>
-        <div class="tag-item">工程制图 / CAD</div>
-        <div class="tag-item">数据整理与计算</div>
-        <div class="tag-item">HTML / CSS 基础</div>
+        <span class="tag-item">力学建模</span>
+        <span class="tag-item">Python</span>
+        <span class="tag-item">实验记录</span>
+        <span class="tag-item">静态网页</span>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- 项目 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>项目</h2>
-      <p>Projects</p>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 耿望泽（GWZ） · 昆明理工大学工程力学 · 由 GitHub Pages 部署</span>
+      <a href="#top">返回顶部 ↑</a>
+      <span>最后更新：2026.12.31</span>
     </div>
-    <div class="grid">
-      <div class="card">
-        <h3>个人主页</h3>
-        <p>基于 GitHub Pages 部署，持续更新。</p>
-        <div class="tags">
-          <div class="tag-item">HTML</div>
-          <div class="tag-item">CSS</div>
-          <div class="tag-item">GitHub Pages</div>
-        </div>
-      </div>
-      <div class="card">
-        <h3>课程编程练习</h3>
-        <p>Python 和 C 的基础实验。</p>
-        <div class="tags">
-          <div class="tag-item">Python</div>
-          <div class="tag-item">C</div>
-        </div>
-      </div>
-      <div class="card">
-        <h3>力学实验记录</h3>
-        <p>整理课程计算和实验数据。</p>
-        <div class="tags">
-          <div class="tag-item">力学</div>
-          <div class="tag-item">实验数据</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 联系 -->
-  <section class="panel">
-    <div class="page-head">
-      <h2>联系</h2>
-      <p>Contact</p>
-    </div>
-    <div class="card">
-      <div class="list-row">
-        <strong>GitHub</strong>
-        <a href="https://github.com/gwz666255" target="_blank" rel="noopener">github.com/gwz666255</a>
-      </div>
-      <div class="list-row">
-        <strong>邮箱</strong>
-        <a href="mailto:your-email@example.com">your-email@example.com</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  © 2026 GWZ · 由 GitHub Pages 部署
-</footer>
-
-<script>
-  const panels = document.querySelectorAll(".panel");
-  const menuLinks = document.querySelectorAll("#menu a");
-  let current = 0;
-
-  function go(index) {
-    index = Math.max(0, Math.min(panels.length - 1, index));
-    panels.forEach((p, i) => p.classList.toggle("active", i === index));
-    menuLinks.forEach((a, i) => a.classList.toggle("active", i === index));
-    current = index;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  menuLinks.forEach(a => {
-    a.addEventListener("click", () => go(+a.dataset.index));
-  });
-
-  document.querySelectorAll("[data-goto]").forEach(el => {
-    el.addEventListener("click", () => go(+el.dataset.goto));
-  });
-</script>
-
+  </footer>
 </body>
 </html>
+
+======================================================================
+FILE: projects.html
+======================================================================
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目作品 · GWZ 的个人主页</title>
+  <meta name="description" content="代表作：用 turtle 绘制五星红旗并比较 u=10 与 u=20 的缩放效果；另展示四次 Python 课程实验的输入、输出、关键代码与运行截图。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241610'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d8a85c' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23d8a85c'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <div class="bg-overlay"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GWZ 的个人主页</h1>
+          <p>昆明理工大学 · 建筑工程学院 · 工程力学</p>
+        </div>
+      </div>
+      <a class="github-btn" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub 主页</a>
+    </div>
+  </header>
+
+  <nav aria-label="主导航">
+    <div class="wrap menu">
+      <a href="index.html">首页</a>
+      <a href="about.html">个人介绍</a>
+      <a href="projects.html" class="active" aria-current="page">项目作品</a>
+      <a href="contact.html">联系方式</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h2>项目作品与课程实验</h2>
+      <p>一件代表作 + 四次 Python 课程实验的真实运行记录</p>
+    </div>
+
+    <div class="lab-index" aria-label="作品快速跳转">
+      <a href="#work">代表作 · 五星红旗缩放</a>
+      <a href="#lab1">实验 1 · 基本语法</a>
+      <a href="#lab2">实验 2 · 分支循环</a>
+      <a href="#lab3">实验 3 · 函数复用</a>
+      <a href="#lab4">实验 4 · 词频词云</a>
+    </div>
+
+    <div class="card work-hero anchor" id="work">
+      <span class="eyebrow">FEATURED WORK · 代表作</span>
+      <h3>用 turtle 绘制五星红旗并比较缩放效果 <span class="status">课程实验 · 独立完成</span></h3>
+      <p><strong>任务与目标：</strong>《Python 程序设计》实验一，面向课程教师与同学，用 <code>turtle</code> 绘制规范五星红旗，并比较每格像素数 <code>u=10</code> 与 <code>u=20</code> 时的旗面尺寸与面积变化，验证缩放规律。</p>
+      <p><strong>完成方法：</strong>主程序 <code>lab1.py</code> 读取 <code>u</code>，调用配套模块 <code>stars.py</code> 绘制旗面与大星、四颗小星；先记录 <code>u=10</code> 的窗口与控制台输出，再改参数为 <code>u=20</code> 复跑，把两组数据进行对照。</p>
+      <p><strong>本人贡献：</strong>独立完成代码核对、两组运行、尺寸与面积手算（300×200=60000；600×400=240000）、流程图绘制与实验报告整理。</p>
+      <p><strong>实际成果：</strong>参数加倍后旗面宽、高均加倍，面积变为原来的 4 倍；两张运行截图与表 1 计算结果一致，源码见提交包 <code>experiments/lab1.py</code> 与 <code>experiments/stars.py</code>。</p>
+      <div class="spec-grid">
+        <div class="spec"><b>输入参数</b><span>u = 10 / u = 20（每格像素数）</span></div>
+        <div class="spec"><b>旗面尺寸</b><span>300×200 → 600×400 px</span></div>
+        <div class="spec"><b>旗面面积</b><span>60000 → 240000 px²（×4）</span></div>
+        <div class="spec"><b>验证方式</b><span>控制台输出 + turtle 窗口截图</span></div>
+      </div>
+
+      <p class="table-caption">表 1　两组参数、尺寸与面积对照</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>每格像素数 u</th><th>旗面宽（30u）</th><th>旗面高（20u）</th><th>面积（30u × 20u）</th><th>相对 u=10</th></tr></thead>
+          <tbody>
+            <tr><td><code>10</code></td><td>300 px</td><td>200 px</td><td>60000 px²</td><td>基准 1 倍</td></tr>
+            <tr><td><code>20</code></td><td>600 px</td><td>400 px</td><td>240000 px²</td><td>4 倍</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-caption">关键代码（lab1.py）</p>
+      <pre class="code"><code>width = 30 * u
+height = 20 * u
+area = width * height
+t.goto(-15 * u, 10 * u)   # 旗面左上角，随 u 同步缩放</code></pre>
+      <p class="note"><strong>为什么面积是 4 倍：</strong>宽与高都只由 <code>u</code> 的一次项决定，<code>u</code> 加倍使宽、高各加倍；面积 <code>30u × 20u = 600u²</code> 含 <code>u</code> 的二次项，所以变为 <code>2² = 4</code> 倍。<code>stars.py</code> 中五角星坐标与半径同样写成 <code>u</code> 的倍数，整幅图才能等比例缩放而不错位。</p>
+
+      <div class="figure-grid">
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/flag-u10.jpg" alt="u=10 时 turtle 绘制的五星红旗与控制台输出：旗面 300×200 像素，面积 60000">
+          <figcaption>图 1　u=10：旗面 300×200 像素，面积 60000 平方像素</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/flag-u20.jpg" alt="u=20 时 turtle 绘制的五星红旗与控制台输出：旗面 600×400 像素，面积 240000">
+          <figcaption>图 2　u=20：旗面 600×400 像素，面积 240000 平方像素</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="section-title">Python 课程实验展示</h3>
+
+    <div class="card anchor" id="lab1">
+      <h4>1. 基本语法元素 — turtle 绘图与参数影响</h4>
+      <p>对应上面代表作：比较 <code>u=10</code> 与 <code>u=20</code>，步长与每格像素数同步放大，旗面由 300×200 变为 600×400，面积由 60000 变为 240000（4 倍）。源码：<code>experiments/lab1.py</code>、<code>experiments/stars.py</code>。</p>
+    </div>
+
+    <div class="card anchor" id="lab2">
+      <h4>2. 分支与循环 — 成绩等级与及格人数统计</h4>
+      <p>用 <code>for i in range(1, 6)</code> 连续读取 5 名同学成绩，<code>if/elif/else</code> 按 ≥90 优秀、≥60 及格、其余不及格分级，并累加总分与及格人数。</p>
+      <ul>
+        <li>输入 59、60、75、89、90 → 等级依次为不及格、及格、及格、及格、优秀；总分 373，平均分 74.6，及格 4 人。</li>
+        <li>输入 95、78、59、90、60 → 总分 382，平均分 76.4，及格 4 人。</li>
+      </ul>
+
+      <p class="table-caption">边界输入与分支命中说明</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>输入 score</th><th>命中条件</th><th>等级</th><th>及格人数是否 +1</th></tr></thead>
+          <tbody>
+            <tr><td><code>59</code></td><td><code>else</code>（既不满足 ≥90 也不满足 ≥60）</td><td>不及格</td><td>否</td></tr>
+            <tr><td><code>60</code></td><td><code>elif score &gt;= 60</code></td><td>及格</td><td>是</td></tr>
+            <tr><td><code>89</code></td><td><code>elif score &gt;= 60</code></td><td>及格</td><td>是</td></tr>
+            <tr><td><code>90</code></td><td><code>if score &gt;= 90</code></td><td>优秀</td><td>是</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <pre class="code"><code>if score &gt;= 90:
+    grade = "优秀"
+elif score &gt;= 60:
+    grade = "及格"
+else:
+    grade = "不及格"
+total += score
+if score &gt;= 60:
+    pass_count += 1</code></pre>
+      <p class="note"><strong>分支为何唯一：</strong>条件按 90、60 从高到低排列，且使用 <code>elif</code> 串联，一旦命中就跳过后续分支；<code>60</code> 与 <code>90</code> 因为有 <code>=</code> 而分别归入「及格」与「优秀」。循环共执行 <code>range(1, 6)</code> 即 5 轮，累加后 <code>average = total / 5</code> 保留一位小数。</p>
+      <div class="figure-grid">
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/grade-console.png" alt="成绩统计程序真实运行截图：输入 59、60、75、89、90，输出总分 373、平均分 74.6、及格人数 4">
+          <figcaption>图 3　第一组输入的实际控制台输出</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/grade-flowchart.png" alt="成绩等级判断与 5 人循环的流程图">
+          <figcaption>图 4　分支与循环流程图</figcaption>
+        </figure>
+      </div>
+      <p class="meta">源码：experiments/lab2.py</p>
+    </div>
+
+    <div class="card anchor" id="lab3">
+      <h4>3. 函数和代码复用 — 文具购物与满减结算</h4>
+      <p>定义 <code>subtotal(price, quantity)</code> 计算小计，<code>pay(total)</code> 实现「满 20 减 2，只减一次」。</p>
+      <ul>
+        <li>笔 2 支、本子 3 本：小计 4 元与 15 元，合计 19 元，未满 20，实付 19 元。</li>
+        <li>笔 5 支、本子 2 本：小计 10 元与 10 元，合计 20 元，触发满减，实付 18 元。</li>
+      </ul>
+
+      <p class="table-caption">同一函数的两次调用对照</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>调用</th><th>参数含义</th><th>返回值</th><th>对结果的影响</th></tr></thead>
+          <tbody>
+            <tr><td><code>subtotal(2, 2)</code></td><td>笔 2 元 × 2 支</td><td>4 元</td><td>与 <code>subtotal(5, 3)=15</code> 相加得 19 元，<code>pay(19)=19</code></td></tr>
+            <tr><td><code>subtotal(2, 5)</code></td><td>笔 2 元 × 5 支</td><td>10 元</td><td>与 <code>subtotal(5, 2)=10</code> 相加得 20 元，<code>pay(20)=18</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <pre class="code"><code>def subtotal(price, quantity):
+    return price * quantity
+
+def pay(total):
+    if total &gt;= 20:
+        return total - 2   # 满 20 减 2，只减一次
+    return total</code></pre>
+      <p class="note"><strong>差异来源：</strong>只改变数量参数，<code>subtotal()</code> 返回不同小计；<code>pay()</code> 再判断原价是否达到 20 元边界，达到才减 2 元。19 元与 20 元只差 1 元，却跨过满减门槛，因此实付相差 3 元（19 与 18）。</p>
+      <div class="figure-grid">
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/receipt-1.png" alt="第一组文具购物小票：合计 19 元，实付 19 元">
+          <figcaption>图 5　第一组结算小票（19 元 → 19 元）</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/receipt-2.png" alt="第二组文具购物小票：合计 20 元，满减 2 元，实付 18 元">
+          <figcaption>图 6　第二组结算小票（20 元 → 18 元）</figcaption>
+        </figure>
+      </div>
+      <p class="meta">源码：experiments/lab3.py</p>
+    </div>
+
+    <div class="card anchor" id="lab4">
+      <h4>4. 组合数据类型 — 词频统计与词云绘制</h4>
+      <p>读取 <code>sports.txt</code> 与 <code>policy.txt</code>，借助 <code>text_tools.py</code> 统计词频并绘制词云。</p>
+      <ul>
+        <li><code>sports.txt</code>：共 6 词、3 种，跑步 3 次、篮球 2 次、游泳 1 次。</li>
+        <li><code>policy.txt</code>：共 3212 词、1717 种，前三高频词为「农村」53 次、「推进」39 次、「加强」39 次。</li>
+      </ul>
+
+      <p class="table-caption">从列表到字典：sports.txt 的统计过程</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>步骤</th><th>数据或结果</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>read_words()</code></td><td><code>["跑步", "篮球", "跑步", "游泳", "篮球", "跑步"]</code></td><td>按空格切分，得到列表 <code>words</code>，<code>len(words)=6</code></td></tr>
+            <tr><td><code>set(words)</code></td><td><code>{"跑步", "篮球", "游泳"}</code></td><td>集合去重，得 3 种不同项目</td></tr>
+            <tr><td>遍历计数 <code>counts</code></td><td><code>{"跑步": 3, "篮球": 2, "游泳": 1}</code></td><td>出现则加 1，否则置 1；词云按该字典的字号绘制</td></tr>
+            <tr><td><code>policy.txt</code></td><td>按 <code>jieba.lcut</code> 分词并过滤单字</td><td>仅保留长度 ≥2 的纯中文词，再按同一字典逻辑统计</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <pre class="code"><code>counts = {}
+for w in words:
+    if w in counts:
+        counts[w] = counts[w] + 1
+    else:
+        counts[w] = 1
+show_result(counts, name)   # 按词频生成词云图</code></pre>
+      <p class="note"><strong>结果如何得到：</strong>字典的键是不同词语、值是出现次数；<code>show_result()</code> 按值降序输出前十个高频词，并调用 <code>WordCloud.generate_from_frequencies(counts)</code> 让高频词显示得更大，因此两张词云图的字号直接对应统计结果。</p>
+      <div class="figure-grid">
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/wordcloud-sports.png" alt="sports.txt 词云：跑步、篮球、游泳按词频显示字号">
+          <figcaption>图 7　sports.txt 词云</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/wordcloud-policy.png" alt="policy.txt 词云：农村、推进、加强等高频词突出显示">
+          <figcaption>图 8　policy.txt 词云</figcaption>
+        </figure>
+      </div>
+      <p class="meta">源码：experiments/lab4.py、experiments/text_tools.py；数据：experiments/sports.txt、experiments/policy.txt</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 耿望泽（GWZ） · 昆明理工大学工程力学 · 由 GitHub Pages 部署</span>
+      <a href="#top">返回顶部 ↑</a>
+      <span>最后更新：2026.12.31</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+======================================================================
+FILE: contact.html
+======================================================================
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系方式 · GWZ 的个人主页</title>
+  <meta name="description" content="耿望泽（GWZ）的公开联系方式：GitHub 主页、公开邮箱与个人网站地址，欢迎交流课程实验与工程力学学习。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241610'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d8a85c' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23d8a85c'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <div class="bg-overlay"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GWZ 的个人主页</h1>
+          <p>昆明理工大学 · 建筑工程学院 · 工程力学</p>
+        </div>
+      </div>
+      <a class="github-btn" href="https://github.com/gwz666255" target="_blank" rel="noopener">GitHub 主页</a>
+    </div>
+  </header>
+
+  <nav aria-label="主导航">
+    <div class="wrap menu">
+      <a href="index.html">首页</a>
+      <a href="about.html">个人介绍</a>
+      <a href="projects.html">项目作品</a>
+      <a href="contact.html" class="active" aria-current="page">联系方式</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h2>联系方式</h2>
+      <p>欢迎交流课程实验与工程力学学习</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-item">
+        <span>GITHUB 主页 · 点击访问</span>
+        <a href="https://github.com/gwz666255" target="_blank" rel="noopener">github.com/gwz666255 ↗</a>
+        <p>查看本站源码与课程实验仓库，欢迎交流实现细节。</p>
+      </div>
+      <div class="contact-item">
+        <span>公开邮箱 · 点击发信</span>
+        <a href="mailto:1966857533@qq.com">1966857533@qq.com</a>
+        <p>点击直接打开邮件客户端给我写信，适合交流课程实验与实现细节。</p>
+      </div>
+      <div class="contact-item">
+        <span>个人网站 · 公开地址</span>
+        <a href="https://Gwz666255.github.io/" target="_blank" rel="noopener">Gwz666255.github.io ↗</a>
+        <p>免登录访问，四页与图片资源均可直接打开。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3>关于公开信息</h3>
+      <p>
+        本站只放适合公开展示的学习与实验内容：首页照片已去除定位信息，联系方式使用可公开邮箱，
+        不含证件、门牌或未经同意的他人面孔。若想讨论某次实验的实现细节，欢迎发邮件或到 GitHub 主页留言。
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 耿望泽（GWZ） · 昆明理工大学工程力学 · 由 GitHub Pages 部署</span>
+      <a href="#top">返回顶部 ↑</a>
+      <span>最后更新：2026.12.31</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+======================================================================
+FILE: assets/style.css
+======================================================================
+/* 四页共享样式：沿用火烧云暖棕与金色主题 */
+:root {
+  --brown: #3a2418;
+  --brown-dark: #241610;
+  --gold: #d8a85c;
+  --orange: #c96f3a;
+  --bg: #f6f1ea;
+  --card: rgba(255, 252, 247, 0.94);
+  --border: rgba(80, 50, 30, 0.16);
+  --text: #2e2118;
+  --muted: #6f5d4f;
+  --shadow: 0 10px 30px rgba(60, 35, 20, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  line-height: 1.75;
+  min-height: 100vh;
+  background: var(--brown-dark) url("bg-sunset-1.jpg") center / cover fixed no-repeat;
+  position: relative;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(36, 22, 16, 0.58), rgba(36, 22, 16, 0.78));
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4, p { overflow-wrap: break-word; }
+
+/* 顶部 */
+.site-header {
+  background: linear-gradient(180deg, rgba(36, 22, 16, 0.28), rgba(36, 22, 16, 0.05));
+  border-bottom: 1px solid rgba(216, 168, 92, 0.22);
+}
+header { color: #fff; padding: 30px 0 22px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.logo {
+  width: 54px; height: 54px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(216, 168, 92, 0.48);
+  box-shadow: inset 0 0 0 3px rgba(36, 22, 16, 0.25);
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 24px; color: var(--gold);
+  position: relative;
+}
+.logo::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 15px;
+  border: 1px solid rgba(216, 168, 92, 0.22); pointer-events: none;
+}
+.brand h1 { font-size: 25px; letter-spacing: 1px; }
+.brand p { font-size: 14px; opacity: 0.82; }
+.github-btn {
+  padding: 10px 18px; border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px; font-size: 14px; white-space: nowrap;
+}
+.github-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* 导航 */
+nav {
+  background: rgba(36, 22, 16, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.menu { display: flex; flex-wrap: wrap; }
+.menu a {
+  padding: 15px 26px; color: #e8dccb; font-size: 16px;
+  border-bottom: 3px solid transparent; white-space: nowrap;
+}
+.menu a:hover { color: #fff; }
+.menu a.active {
+  color: #fff; background: rgba(255, 255, 255, 0.08);
+  border-bottom-color: var(--gold); font-weight: 600;
+  position: relative;
+}
+.menu a.active::before, .menu a.active::after {
+  content: ""; position: absolute; top: 50%; width: 5px; height: 5px;
+  background: var(--gold); transform: translateY(-50%) rotate(45deg);
+}
+.menu a.active::before { left: 8px; }
+.menu a.active::after { right: 8px; }
+
+main { padding: 34px 0 60px; min-height: 65vh; }
+.page-head { color: #fff; margin-bottom: 26px; position: relative; padding-bottom: 16px; }
+.page-head h2 { font-size: 28px; }
+.page-head p { color: rgba(255, 255, 255, 0.78); font-size: 15px; margin-top: 4px; }
+.page-head::after {
+  content: ""; display: block; width: 260px; height: 2px; margin-top: 14px;
+  background: linear-gradient(90deg, var(--gold), rgba(216, 168, 92, 0.18));
+  position: relative;
+}
+.page-head::before {
+  content: ""; position: absolute; left: 266px; bottom: 15px;
+  width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);
+}
+
+/* 首页 Hero */
+.hero {
+  color: #fff; padding: 38px 36px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(120, 65, 35, 0.78), rgba(36, 22, 16, 0.84));
+  border: 1px solid rgba(216, 168, 92, 0.28);
+  box-shadow: var(--shadow); margin-bottom: 26px;
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; right: -70px; top: -90px;
+  width: 290px; height: 290px; border-radius: 50%;
+  border: 1px solid rgba(216, 168, 92, 0.22);
+  box-shadow: 0 0 0 26px rgba(216, 168, 92, 0.045), inset 0 0 0 26px rgba(216, 168, 92, 0.045);
+  pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; left: 36px; bottom: 18px;
+  width: 72px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero .tag {
+  display: inline-block; color: var(--gold); font-size: 14px; letter-spacing: 2px;
+  margin-bottom: 10px; padding: 2px 0 2px 14px; position: relative;
+}
+.hero .tag::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 7px; height: 7px; background: var(--gold); transform: translateY(-50%) rotate(45deg);
+}
+.hero h2 { font-size: 36px; margin-bottom: 12px; line-height: 1.3; }
+.hero p { color: rgba(255, 255, 255, 0.88); margin-bottom: 20px; }
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { padding: 10px 22px; border-radius: 8px; font-size: 15px; display: inline-block; }
+.btn.primary { background: var(--gold); color: var(--brown-dark); font-weight: 600; }
+.btn.ghost { border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; }
+.photo-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(216, 168, 92, 0.3);
+  border-radius: 14px; padding: 14px; text-align: center;
+  position: relative;
+}
+.photo-card::before, .photo-card::after {
+  content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none;
+  border-color: var(--gold); border-style: solid;
+}
+.photo-card::before { left: 6px; top: 6px; border-width: 1px 0 0 1px; border-radius: 4px 0 0 0; }
+.photo-card::after { right: 6px; bottom: 6px; border-width: 0 1px 1px 0; border-radius: 0 0 4px 0; }
+.photo-card img {
+  width: 100%; max-width: 260px; aspect-ratio: 3 / 4;
+  object-fit: cover; border-radius: 10px; margin: 0 auto;
+  border: 2px solid rgba(216, 168, 92, 0.35);
+}
+.photo-card figcaption { font-size: 13px; color: rgba(255, 255, 255, 0.78); margin-top: 8px; }
+
+/* 通用卡片与布局 */
+.section-title {
+  color: #fff; border-left: 3px solid var(--gold);
+  padding-left: 16px; margin: 28px 0 16px; font-size: 22px;
+  position: relative;
+}
+.section-title::before {
+  content: ""; position: absolute; left: -8px; top: 14px;
+  width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg);
+}
+.section-title::after {
+  content: ""; display: block; height: 1px; margin-top: 8px;
+  background: linear-gradient(90deg, rgba(216, 168, 92, 0.45), transparent);
+}
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px; box-shadow: var(--shadow);
+  margin-bottom: 20px; position: relative;
+}
+.card::after {
+  content: ""; position: absolute; right: 14px; top: 14px;
+  width: 18px; height: 18px; border-top: 1px solid rgba(216, 168, 92, 0.55);
+  border-right: 1px solid rgba(216, 168, 92, 0.55);
+  border-radius: 0 4px 0 0; pointer-events: none;
+}
+.card h3 { color: var(--brown); margin-bottom: 12px; font-size: 20px; padding-bottom: 8px; position: relative; }
+.card h3::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 46px; height: 2px; background: linear-gradient(90deg, var(--orange), var(--gold));
+}
+.stage-card h3::after { display: none; }
+.card h4 { color: var(--brown); margin-bottom: 8px; padding-left: 12px; position: relative; }
+.card h4::before {
+  content: ""; position: absolute; left: 0; top: 10px;
+  width: 6px; height: 6px; background: var(--orange); transform: rotate(45deg);
+}
+.card p { color: var(--muted); margin-bottom: 10px; }
+.card ul, .card ol { padding-left: 22px; color: var(--muted); }
+.card li { margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.grid .card { margin-bottom: 0; }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px; margin-bottom: 26px;
+}
+.stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; text-align: center; box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.stat::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--orange), var(--gold));
+}
+.stat b { display: block; font-size: 27px; color: var(--orange); }
+.stat span { font-size: 14px; color: var(--muted); }
+
+.timeline { list-style: none; padding-left: 20px; border-left: 2px solid rgba(216, 168, 92, 0.55); }
+.timeline li { position: relative; margin-bottom: 18px; color: var(--muted); }
+.timeline li::before {
+  content: ""; position: absolute; left: -27px; top: 8px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(216, 168, 92, 0.18);
+}
+.timeline time { display: block; font-size: 13px; color: var(--orange); font-weight: 600; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.tag-item {
+  padding: 6px 14px; font-size: 14px; color: var(--brown);
+  background: rgba(201, 111, 58, 0.08);
+  border: 1px solid var(--border); border-radius: 8px;
+  position: relative; padding-left: 24px;
+}
+.tag-item::before {
+  content: ""; position: absolute; left: 11px; top: 50%;
+  width: 5px; height: 5px; background: var(--orange); transform: translateY(-50%) rotate(45deg);
+}
+.status {
+  font-size: 12px; color: var(--orange);
+  background: rgba(201, 111, 58, 0.1);
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.meta { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+/* 图文与作品 */
+.figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+figure { margin: 0; }
+figure img {
+  width: 100%; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; object-fit: contain;
+}
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+.work-hero { margin: 12px 0 18px; }
+.work-hero img { width: 100%; max-height: 520px; object-fit: contain; }
+
+.list-row {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px; padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-row:last-child { border-bottom: none; }
+.list-row a { color: var(--orange); font-weight: 600; word-break: break-all; }
+.list-row a:hover { text-decoration: underline; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: rgba(201, 111, 58, 0.1); color: var(--brown); }
+td code { color: var(--brown); background: rgba(201, 111, 58, 0.08); padding: 1px 5px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+.table-wrap table { min-width: 480px; }
+.table-caption {
+  font-size: 14px; color: var(--brown); font-weight: 600; margin: 18px 0 6px;
+  padding-left: 16px; position: relative;
+}
+.table-caption::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);
+}
+
+/* 关键代码与参数解释：深色暖棕代码块，窄屏可横向滚动 */
+.code {
+  margin: 12px 0 16px; padding: 14px 16px;
+  background: #2b1b13; color: #f5e9d8;
+  border: 1px solid rgba(216, 168, 92, 0.28); border-radius: 10px;
+  font: 13px/1.7 "Cascadia Code", "Consolas", "Courier New", monospace;
+  overflow-x: auto; white-space: pre;
+}
+.code code { color: inherit; }
+.note {
+  padding: 12px 16px; margin: 12px 0;
+  background: rgba(216, 168, 92, 0.12);
+  border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+  font-size: 14px; color: var(--brown); position: relative;
+}
+.note::before {
+  content: "◆"; position: absolute; left: 10px; top: 10px;
+  font-size: 9px; color: var(--orange);
+}
+.note strong { color: var(--brown); }
+.figure-grid figure { padding: 10px; border: 1px dashed rgba(216, 168, 92, 0.45); border-radius: 12px; }
+.featured figure, .photo-card { box-shadow: inset 0 0 0 1px rgba(216, 168, 92, 0.12); }
+
+footer {
+  text-align: center; color: rgba(255, 255, 255, 0.7);
+  padding: 26px; font-size: 13px; background: rgba(36, 22, 16, 0.8);
+  border-top: 1px solid rgba(216, 168, 92, 0.28);
+  position: relative;
+}
+footer::before {
+  content: ""; position: absolute; left: 50%; top: -5px;
+  width: 9px; height: 9px; background: var(--gold); transform: translateX(-50%) rotate(45deg);
+}
+
+/* 视觉增强：代表作速览、参数对照、阶段标签、联系卡片 */
+.eyebrow {
+  display: inline-block; color: var(--gold); font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; font-weight: 600;
+  padding: 0 0 0 22px; position: relative;
+}
+.eyebrow::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 14px; height: 1px; background: var(--gold); transform: translateY(-50%);
+}
+.section-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-title::after { flex: 0 0 100%; }
+.section-title small { font-size: 13px; color: rgba(255, 255, 255, 0.68); font-weight: 400; }
+
+.featured {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center;
+  border: 1px solid rgba(216, 168, 92, 0.45);
+  background: linear-gradient(135deg, rgba(255, 252, 247, 0.96), rgba(248, 236, 218, 0.94));
+}
+.featured img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+.featured .status { display: inline-block; margin-bottom: 8px; }
+.featured h3 { font-size: 22px; }
+.featured .cta { display: inline-block; margin-top: 12px; color: var(--orange); font-weight: 600; }
+.featured .cta:hover { text-decoration: underline; }
+
+/* 参数对照条：用纯 CSS 表达 u=10 与 u=20 的面积 1:4 关系 */
+.compare-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.compare-row { display: grid; grid-template-columns: 74px 1fr 92px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.compare-row strong { color: var(--brown); }
+.compare-track { background: rgba(80, 50, 30, 0.08); border-radius: 999px; height: 12px; overflow: hidden; }
+.compare-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--gold)); }
+.compare-fill.half { width: 25%; }
+.compare-fill.full { width: 100%; }
+.compare-row span:last-child { color: var(--muted); text-align: right; }
+
+.stage-card { border-left: 4px solid var(--gold); }
+.stage-card h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stage-badge {
+  font-size: 12px; font-weight: 600; color: var(--brown-dark);
+  background: var(--gold); padding: 2px 10px; border-radius: 999px;
+}
+.next-plan { background: linear-gradient(135deg, rgba(58, 36, 24, 0.95), rgba(36, 22, 16, 0.97)); color: #fff; border-color: rgba(216, 168, 92, 0.35); }
+.next-plan h3, .next-plan strong { color: var(--gold); }
+.next-plan p, .next-plan li { color: rgba(255, 255, 255, 0.85); }
+
+.lab-index { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.lab-index a {
+  padding: 8px 14px 8px 26px; font-size: 14px; color: var(--brown);
+  background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+  position: relative;
+}
+.lab-index a::before {
+  content: ""; position: absolute; left: 12px; top: 50%;
+  width: 5px; height: 5px; background: var(--orange); transform: translateY(-50%) rotate(45deg);
+}
+.lab-index a:hover { border-color: var(--orange); color: var(--orange); }
+.anchor { scroll-margin-top: 18px; }
+.work-hero { border-top: 3px solid var(--gold); }
+.spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.spec {
+  background: rgba(201, 111, 58, 0.07); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; position: relative; overflow: hidden;
+}
+.spec::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--gold), var(--orange));
+}
+.spec b { display: block; font-size: 13px; color: var(--orange); margin-bottom: 4px; }
+.spec span { font-size: 13px; color: var(--muted); }
+
+.contact-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.contact-item {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 22px; box-shadow: var(--shadow); border-top: 3px solid var(--gold);
+  position: relative; overflow: hidden;
+}
+.contact-item::after {
+  content: ""; position: absolute; right: -8px; bottom: -8px;
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid rgba(216, 168, 92, 0.35); pointer-events: none;
+}
+.contact-item::before {
+  content: ""; position: absolute; right: 4px; bottom: 4px;
+  width: 6px; height: 6px; background: rgba(216, 168, 92, 0.55); transform: rotate(45deg);
+  pointer-events: none;
+}
+.contact-item span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.contact-item a { color: var(--orange); font-weight: 600; word-break: break-all; }
+.contact-item a:hover { text-decoration: underline; }
+.contact-item p { font-size: 13px; margin-top: 10px; }
+
+footer a { color: var(--gold); }
+footer a:hover { text-decoration: underline; }
+.footer-inner { display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; gap: 20px; }
+  .hero > * { min-width: 0; }
+  .hero h2 { font-size: 28px; }
+  .photo-card img { max-width: 210px; }
+  .featured { grid-template-columns: minmax(0, 1fr); }
+  .featured img { max-width: 320px; margin: 0 auto; }
+  .compare-row { grid-template-columns: 60px 1fr 80px; font-size: 12px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .wrap { padding: 0 16px; }
+  .menu { flex-wrap: nowrap; }
+  .menu a { flex: 1 1 0; text-align: center; padding: 13px 4px; font-size: 14px; }
+  .menu a.active::before { left: 4px; width: 4px; height: 4px; }
+  .menu a.active::after { right: 4px; width: 4px; height: 4px; }
+  .page-head::before { left: 222px; bottom: 15px; }
+  .card { padding: 18px; }
+}
